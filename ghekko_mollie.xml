@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>PLG_SYSTEM_GHEKKO_MOLLIE</name>
+	<version>1.0.2</version>
+	<creationDate>July 2026</creationDate>
+	<author>Danny van Dijk, Ghekko Dev</author>
+	<authorEmail>hello@ghekko.dev</authorEmail>
+	<authorUrl>https://ghekko.dev</authorUrl>
+	<copyright>Copyright (C) 2026 Ghekko Dev</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<description>PLG_SYSTEM_GHEKKO_MOLLIE_DESC</description>
+	<namespace path="src">Ghekko\Plugin\System\GhekkoMollie</namespace>
+	<files>
+		<folder plugin="ghekko_mollie">services</folder>
+		<folder>src</folder>
+		<filename>README.md</filename>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_system_ghekko_mollie.ini</language>
+		<language tag="en-GB">en-GB/plg_system_ghekko_mollie.sys.ini</language>
+		<language tag="nl-NL">nl-NL/plg_system_ghekko_mollie.ini</language>
+		<language tag="nl-NL">nl-NL/plg_system_ghekko_mollie.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic" label="PLG_SYSTEM_GHEKKO_MOLLIE">
+				<field
+					name="test_mode"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					filter="integer"
+					default="1"
+					label="PLG_SYSTEM_GHEKKO_MOLLIE_TEST_MODE"
+					description="PLG_SYSTEM_GHEKKO_MOLLIE_TEST_MODE_DESC"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="test_api_key"
+					type="password"
+					filter="raw"
+					size="60"
+					showon="test_mode:1"
+					label="PLG_SYSTEM_GHEKKO_MOLLIE_TEST_API_KEY"
+					description="PLG_SYSTEM_GHEKKO_MOLLIE_TEST_API_KEY_DESC"
+				/>
+				<field
+					name="live_api_key"
+					type="password"
+					filter="raw"
+					size="60"
+					showon="test_mode:0"
+					label="PLG_SYSTEM_GHEKKO_MOLLIE_LIVE_API_KEY"
+					description="PLG_SYSTEM_GHEKKO_MOLLIE_LIVE_API_KEY_DESC"
+				/>
+				<field
+					name="currency"
+					type="text"
+					filter="cmd"
+					size="4"
+					maxlength="3"
+					default="EUR"
+					label="PLG_SYSTEM_GHEKKO_MOLLIE_CURRENCY"
+					description="PLG_SYSTEM_GHEKKO_MOLLIE_CURRENCY_DESC"
+				/>
+				<field
+					name="locale"
+					type="list"
+					default=""
+					label="PLG_SYSTEM_GHEKKO_MOLLIE_LOCALE"
+					description="PLG_SYSTEM_GHEKKO_MOLLIE_LOCALE_DESC"
+				>
+					<option value="">PLG_SYSTEM_GHEKKO_MOLLIE_LOCALE_AUTO</option>
+					<option value="nl_NL">Nederlands</option>
+					<option value="en_GB">English (UK)</option>
+					<option value="en_US">English (US)</option>
+					<option value="de_DE">Deutsch</option>
+					<option value="fr_FR">Français</option>
+				</field>
+				<field
+					name="debug"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					filter="integer"
+					default="0"
+					label="PLG_SYSTEM_GHEKKO_MOLLIE_DEBUG"
+					description="PLG_SYSTEM_GHEKKO_MOLLIE_DEBUG_DESC"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

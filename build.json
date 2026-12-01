@@ -1,0 +1,4 @@
+{
+  "archive": "plg_system_ghekko_mollie-{version}.zip",
+  "forbid_regex": ["(^|[^A-Za-z0-9_])(live|test)_[A-Za-z0-9]{20,}"]
+}
