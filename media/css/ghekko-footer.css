@@ -1,0 +1,80 @@
+/* Ghekko footer: shared by every Ghekko extension (tools-for-agents/shared/footer). Theme-aware: Atum light and dark. */
+.ghekko-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  margin: 2rem 0 1rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: var(--bs-secondary-color);
+  background: var(--bs-body-bg);
+  border: var(--bs-border-width, 1px) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg, .5rem);
+}
+
+.ghekko-footer__extension {
+  display: flex;
+  align-items: baseline;
+  gap: .35rem;
+  font-size: .9rem;
+}
+
+.ghekko-footer__name,
+.ghekko-footer__version {
+  color: inherit;
+}
+
+.ghekko-footer__brand {
+  display: inline-flex;
+  line-height: 0;
+  border-radius: var(--bs-border-radius, .25rem);
+}
+
+.ghekko-footer__brand:focus-visible {
+  outline: 2px solid #e62852;
+  outline-offset: 4px;
+}
+
+.ghekko-footer__logo {
+  width: auto;
+  height: 24px;
+}
+
+.ghekko-footer__tagline,
+.ghekko-footer__all {
+  font-size: .8rem;
+}
+
+.ghekko-footer__all {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.ghekko-footer__all:hover,
+.ghekko-footer__all:focus-visible {
+  color: #e62852;
+}
+
+/* No external-link icon from the administrator template (Atum). */
+.ghekko-footer a[target="_blank"]::before,
+.ghekko-footer a[target="_blank"]::after {
+  content: none;
+  display: none;
+}
+
+/* One logo per colour scheme: dark text on light, light text on dark. */
+.ghekko-footer__logo--dark {
+  display: none;
+}
+
+[data-bs-theme="dark"] .ghekko-footer__logo--light,
+[data-color-scheme="dark"] .ghekko-footer__logo--light {
+  display: none;
+}
+
+[data-bs-theme="dark"] .ghekko-footer__logo--dark,
+[data-color-scheme="dark"] .ghekko-footer__logo--dark {
+  display: inline;
+}

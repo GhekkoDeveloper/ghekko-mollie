@@ -14,7 +14,12 @@
 		<folder plugin="ghekko_mollie">services</folder>
 		<folder>src</folder>
 		<filename>README.md</filename>
+		<folder>layouts</folder>
 	</files>
+	<media folder="media" destination="plg_system_ghekko_mollie">
+		<folder>css</folder>
+		<folder>images</folder>
+	</media>
 	<languages folder="language">
 		<language tag="en-GB">en-GB/plg_system_ghekko_mollie.ini</language>
 		<language tag="en-GB">en-GB/plg_system_ghekko_mollie.sys.ini</language>
@@ -90,6 +95,7 @@
 					<option value="0">JNO</option>
 					<option value="1">JYES</option>
 				</field>
+				<field name="ghekko_footer" type="GhekkoFooter" label="PLG_SYSTEM_GHEKKO_MOLLIE" extension="ghekko_mollie" media="plg_system_ghekko_mollie" layouts="plugins/system/ghekko_mollie/layouts" addfieldprefix="Ghekko\Plugin\System\GhekkoMollie\Field"/>
 			</fieldset>
 		</fields>
 	</config>

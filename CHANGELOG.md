@@ -16,6 +16,14 @@
   Ghekko extensions can refund from their own admin screens.
 
 <!-- legacy-names -->
+
+### Added
+
+- Standard Ghekko footer at the bottom of the settings: extension name and
+  installed version, the Ghekko logo (light and dark mode) linking to
+  ghekko.dev, "Ghekko Development Joomla Extension" and a link to all Ghekko
+  extensions.
+
 ## 1.0.2 - 2026-11-23
 
 ### Changed
