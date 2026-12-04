@@ -57,6 +57,12 @@
   color: #e62852;
 }
 
+.ghekko-footer__copyright {
+  margin-top: .25rem;
+  font-size: .75rem;
+  opacity: .8;
+}
+
 /* No external-link icon from the administrator template (Atum). */
 .ghekko-footer a[target="_blank"]::before,
 .ghekko-footer a[target="_blank"]::after {

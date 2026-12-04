@@ -77,4 +77,5 @@ $esc = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES,
   </a>
   <div class="ghekko-footer__tagline">Ghekko Development Joomla Extension</div>
   <a class="ghekko-footer__all" href="https://ghekko.dev/products/extensions" target="_blank" rel="noopener"><?= $esc($allLabel); ?></a>
+  <div class="ghekko-footer__copyright">Copyright &copy; <?= date('Y'); ?> Ghekko Development - All Rights Reserved</div>
 </footer>
