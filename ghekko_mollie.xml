@@ -25,6 +25,8 @@
 		<language tag="en-GB">en-GB/plg_system_ghekko_mollie.sys.ini</language>
 		<language tag="nl-NL">nl-NL/plg_system_ghekko_mollie.ini</language>
 		<language tag="nl-NL">nl-NL/plg_system_ghekko_mollie.sys.ini</language>
+		<language tag="es-ES">es-ES/plg_system_ghekko_mollie.ini</language>
+		<language tag="es-ES">es-ES/plg_system_ghekko_mollie.sys.ini</language>
 	</languages>
 	<config>
 		<fields name="params">

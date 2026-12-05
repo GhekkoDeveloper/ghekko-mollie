@@ -24,6 +24,7 @@
   ghekko.dev, "Ghekko Development Joomla Extension", a link to all Ghekko
   extensions and a copyright line that always shows the current year.
   Its colours follow the Joomla 6 administrator theme, in light and dark mode.
+- Spanish (es-ES) translation of all texts, next to English and Dutch.
 
 ## 1.0.2 - 2026-11-23
 
