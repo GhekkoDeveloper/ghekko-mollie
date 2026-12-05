@@ -7,10 +7,10 @@
   margin: 2rem 0 1rem;
   padding: 1.25rem 1rem;
   text-align: center;
-  color: var(--bs-secondary-color);
-  background: var(--bs-body-bg);
-  border: var(--bs-border-width, 1px) solid var(--bs-border-color);
-  border-radius: var(--bs-border-radius-lg, .5rem);
+  color: var(--secondary-color, var(--bs-secondary-color));
+  background: var(--body-bg, var(--bs-body-bg));
+  border: var(--border-width, var(--bs-border-width, 1px)) solid var(--border-color, var(--bs-border-color));
+  border-radius: var(--border-radius-lg, var(--bs-border-radius-lg, .5rem));
 }
 
 .ghekko-footer__extension {
@@ -28,7 +28,7 @@
 .ghekko-footer__brand {
   display: inline-flex;
   line-height: 0;
-  border-radius: var(--bs-border-radius, .25rem);
+  border-radius: var(--border-radius, var(--bs-border-radius, .25rem));
 }
 
 .ghekko-footer__brand:focus-visible {
