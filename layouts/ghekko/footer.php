@@ -18,7 +18,8 @@
  *
  * When Joomla's update check found a newer version of 'element' (table
  * #__updates), the footer shows it with a link to System → Update, for users
- * who may use the installer.
+ * who may use the installer; when the update needs a Download Key that is
+ * missing, the link goes to the update site to enter it instead.
  *
  * @copyright  Copyright (C) 2026 Ghekko Dev
  * @license    GNU General Public License version 2 or later
@@ -55,30 +56,45 @@ if ($version === '' && $element !== '') {
     }
 }
 
-// Newer version found by Joomla's update check (System → Update).
+// Newer version found by Joomla's update check (System → Update). When the
+// extension asks for a Download Key that is not filled in, Joomla refuses the
+// update: the footer then links to the place to enter it.
 $update = '';
+$keySiteId = 0;
 
 if ($element !== '' && $version !== '' && empty($displayData['version'])) {
     try {
         $db ??= Factory::getContainer()->get('DatabaseDriver');
         $query = $db->getQuery(true)
-            ->select($db->quoteName('u.version'))
+            ->select($db->quoteName(['u.version', 'u.update_site_id', 'e.element', 'e.type', 'e.client_id', 'e.folder', 'us.extra_query']))
             ->from($db->quoteName('#__updates', 'u'))
             ->join('INNER', $db->quoteName('#__extensions', 'e'), $db->quoteName('e.extension_id') . ' = ' . $db->quoteName('u.extension_id'))
+            ->join('LEFT', $db->quoteName('#__update_sites', 'us'), $db->quoteName('us.update_site_id') . ' = ' . $db->quoteName('u.update_site_id'))
             ->where($db->quoteName('e.element') . ' = :updateElement')
             ->bind(':updateElement', $element, ParameterType::STRING);
+        $found = null;
 
-        foreach ($db->setQuery($query)->loadColumn() ?: [] as $found) {
-            if (version_compare((string) $found, $version, '>') && ($update === '' || version_compare((string) $found, $update, '>'))) {
-                $update = (string) $found;
+        foreach ($db->setQuery($query)->loadObjectList() ?: [] as $row) {
+            if (version_compare((string) $row->version, $version, '>') && ($found === null || version_compare((string) $row->version, (string) $found->version, '>'))) {
+                $found = $row;
             }
         }
 
-        if ($update !== '' && !Factory::getApplication()->getIdentity()->authorise('core.manage', 'com_installer')) {
-            $update = '';
+        if ($found !== null && Factory::getApplication()->getIdentity()->authorise('core.manage', 'com_installer')) {
+            $update = (string) $found->version;
+            $helper = \Joomla\Component\Installer\Administrator\Helper\InstallerHelper::class;
+
+            if (class_exists($helper)) {
+                $key = $helper::getDownloadKey((object) [
+                    'element' => (string) $found->element, 'type' => (string) $found->type, 'client_id' => (int) $found->client_id,
+                    'folder' => (string) $found->folder, 'extra_query' => (string) $found->extra_query,
+                ]);
+                $keySiteId = !empty($key['supported']) && empty($key['valid']) ? (int) $found->update_site_id : 0;
+            }
         }
     } catch (\Throwable $e) {
         $update = '';
+        $keySiteId = 0;
     }
 }
 
@@ -108,6 +124,12 @@ $updateButton = match (true) {
     default => 'Update now',
 };
 
+$keyLabel = match (true) {
+    str_starts_with($tag, 'nl') => 'Vul eerst je licentiesleutel in',
+    str_starts_with($tag, 'es') => 'Introduce primero tu clave de licencia',
+    default => 'Enter your licence key first',
+};
+
 $esc = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 ?>
 <footer class="ghekko-footer">
@@ -121,7 +143,11 @@ $esc = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES,
     <div class="ghekko-footer__update" role="status">
       <span class="icon-refresh" aria-hidden="true"></span>
       <span><?= $esc(sprintf($updateLabel, $update)); ?></span>
-      <a class="btn btn-sm btn-primary" href="<?= $esc(Uri::base() . 'index.php?option=com_installer&view=update'); ?>"><?= $esc($updateButton); ?></a>
+      <?php if ($keySiteId > 0) : ?>
+        <a class="btn btn-sm btn-primary" href="<?= $esc(Uri::base() . 'index.php?option=com_installer&task=updatesite.edit&update_site_id=' . $keySiteId); ?>"><?= $esc($keyLabel); ?></a>
+      <?php else : ?>
+        <a class="btn btn-sm btn-primary" href="<?= $esc(Uri::base() . 'index.php?option=com_installer&view=update'); ?>"><?= $esc($updateButton); ?></a>
+      <?php endif; ?>
     </div>
   <?php endif; ?>
   <a class="ghekko-footer__brand" href="https://ghekko.dev" target="_blank" rel="noopener" title="ghekko.dev">
