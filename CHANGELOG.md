@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- De bouwinstructies verwijzen naar de nieuwe buildmap.
+
 ### Changed
 
 - Rewritten as a pure Ghekko plugin: `plg_system_ghekko_mollie` (System

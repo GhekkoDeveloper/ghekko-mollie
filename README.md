@@ -66,7 +66,7 @@ python3 tools-for-agents/build.py joomla-plugins/ghekko-mollie
 ```
 
 The zip is written to `dist/plg_system_ghekko_mollie-<version>.zip` and copied
-to the project's `_builds/` folder. The build refuses to run when a file
+to the project's `_plg_builds/` folder. The build refuses to run when a file
 (other than this README) looks like a real Mollie API key.
 
 ## Upgrading from the previous Mollie plugin
